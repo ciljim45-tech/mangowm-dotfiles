@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-WALL_DIR="/home/jim/everforest-walls/nature"
+WALL_DIR="$HOME/MangoWM-rice/wallpapers"
 CACHE_WALL="$HOME/.cache/current_wallpaper"
 mkdir -p "$HOME/.cache"
 
