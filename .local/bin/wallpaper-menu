@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+WALL_DIR="/home/jim/everforest-walls/nature"
+CACHE_WALL="$HOME/.cache/current_wallpaper"
+mkdir -p "$HOME/.cache"
+
+# Display only the filename (e.g., fog_forest_1.png) with its thumbnail icon
+choice="$(
+  find -L "$WALL_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null | sort |
+    while IFS= read -r img; do
+      name="$(basename "$img")"
+      printf '%s\0icon\x1f%s\n' "$name" "$img"
+    done | fuzzel --dmenu --prompt="Wallpapers ❯ " --width=40 --lines=12
+)"
+
+[ -z "$choice" ] && exit 0
+
+# Match the chosen filename back to its full path (even inside subfolders like nature/)
+selected="$(find -L "$WALL_DIR" -type f -name "$choice" -print -quit 2>/dev/null)"
+
+if [ -z "$selected" ] || [ ! -f "$selected" ]; then
+  notify-send "Wallpaper Error" "File not found: $choice"
+  exit 1
+fi
+
+printf '%s\n' "$selected" >"$CACHE_WALL"
+
+pkill -x swaybg 2>/dev/null || true
+sleep 0.1
+setsid -f swaybg -i "$selected" -m fill >/dev/null 2>&1
+notify-send "Wallpaper Changed" "$choice"

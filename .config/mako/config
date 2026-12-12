@@ -1,0 +1,28 @@
+# Font & Layout
+font=IosevkaTerm Nerd Font 11
+width=320
+height=120
+margin=12
+padding=12
+anchor=top-right
+
+# Border & Corners
+border-size=2
+border-radius=6
+border-color=#88c0d0
+
+# Colors (Nord / Waybar Cyan Style)
+background-color=#2e3440e6
+text-color=#eceff4
+progress-color=over #4c566a
+
+# Behavior & Icons
+icons=1
+max-icon-size=48
+default-timeout=5000
+ignore-timeout=0
+
+# Urgent Notifications
+[urgency=high]
+border-color=#eb441e
+default-timeout=0
